@@ -14,6 +14,7 @@ from app.graph.nodes.course_handler import course_handler
 from app.graph.nodes.support_handler import support_handler
 from app.graph.nodes.faq_handler import faq_handler
 from app.graph.nodes.rejection_handler import rejection_handler
+from app.graph.nodes.synthesizer import synthesizer
 
 from app.graph.routing import (
     safety_router,
@@ -50,6 +51,10 @@ builder.add_node(
 builder.add_node(
     "rejection_handler",
     rejection_handler
+)
+builder.add_node(
+    "synthesizer",
+    synthesizer
 )
 
 # Start
@@ -88,33 +93,39 @@ builder.add_conditional_edges(
 # End edges
 builder.add_edge(
     "course_handler",
-    END
+    "synthesizer"
 )
 
 builder.add_edge(
     "support_handler",
-    END
+    "synthesizer"
 )
 
 builder.add_edge(
     "faq_handler",
-    END
+    "synthesizer"
 )
+
 
 builder.add_edge(
     "rejection_handler",
+    "synthesizer"
+)
+
+builder.add_edge(
+    "synthesizer",
     END
 )
 
 graph = builder.compile()
 
-# # --- Check Graph Image using Mermaid ---
-# # Print the mermaid diagram syntax
-# print("\n--- Mermaid Diagram ---")
-# print(graph.get_graph().draw_mermaid())
+# --- Check Graph Image using Mermaid ---
+# Print the mermaid diagram syntax
+print("\n--- Mermaid Diagram ---")
+print(graph.get_graph().draw_mermaid())
 
-# # Save the graph as a PNG image
-# graph_png = graph.get_graph().draw_mermaid_png()
-# with open("graph1.png", "wb") as f:
-#     f.write(graph_png)
-# print("Graph image saved as 'graph.png'")
+# Save the graph as a PNG image
+graph_png = graph.get_graph().draw_mermaid_png()
+with open("graph1.png", "wb") as f:
+    f.write(graph_png)
+print("Graph image saved as 'graph.png'")
