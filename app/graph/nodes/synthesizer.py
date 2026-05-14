@@ -24,6 +24,10 @@ def synthesizer(state: LearnBotState):
                 "- Use markdown formatting\n"
                 "- Make response user friendly\n"
                 "- Keep educational tone\n"
+                "- Keep spacing compact and clean\n"
+                "- Avoid excessive blank lines\n"
+                "- Avoid unnecessary paragraph breaks\n"
+                "- Final output should be in the same language as the input"
             )
         ),
 
